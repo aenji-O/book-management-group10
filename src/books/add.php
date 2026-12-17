@@ -41,61 +41,79 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':quantity' => $quantity,
         ]);
 
-        header('Location: /index.php?msg=added');
+        header('Location: /books/list.php?msg=added');
         exit;
     }
 }
+
+$activePage = 'add-book';
+$pageTitle = 'Add a book';
+require __DIR__ . '/../includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Add Book</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-</head>
-<body>
-    <div class="container">
-        <h1>Add New Book</h1>
-        <p><a href="/index.php">&larr; Back to Book List</a></p>
-
-        <?php if (!empty($errors)): ?>
-            <div class="alert error">
-                <ul>
-                    <?php foreach ($errors as $error): ?>
-                        <li><?= htmlspecialchars($error) ?></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
-        <?php endif; ?>
-
-        <form method="POST" action="">
-            <label>Title:</label>
-            <input type="text" name="title" value="<?= htmlspecialchars($_POST['title'] ?? '') ?>" required>
-
-            <label>Author:</label>
-            <input type="text" name="author" value="<?= htmlspecialchars($_POST['author'] ?? '') ?>" required>
-
-            <label>ISBN:</label>
-            <input type="text" name="isbn" value="<?= htmlspecialchars($_POST['isbn'] ?? '') ?>" required>
-
-            <label>Category:</label>
-            <select name="category_id" required>
-                <option value="">-- Select Category --</option>
-                <?php foreach ($categories as $cat): ?>
-                    <option value="<?= $cat['id'] ?>" <?= (($_POST['category_id'] ?? '') == $cat['id']) ? 'selected' : '' ?>>
-                        <?= htmlspecialchars($cat['name']) ?>
-                    </option>
-                <?php endforeach; ?>
-            </select>
-
-            <label>Year Published:</label>
-            <input type="number" name="year_published" value="<?= htmlspecialchars($_POST['year_published'] ?? '') ?>" required>
-
-            <label>Quantity:</label>
-            <input type="number" name="quantity" min="0" value="<?= htmlspecialchars($_POST['quantity'] ?? '1') ?>" required>
-
-            <button type="submit">Save Book</button>
-        </form>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow eyebrow-dark">GROW YOUR COLLECTION</p>
+            <h1>Add a new book</h1>
+            <p>Enter the book details below to add it to your library.</p>
+        </div>
+        <a class="back-link" href="/books/list.php">&larr; Back to books</a>
     </div>
-</body>
-</html>
+
+    <?php if (!empty($errors)): ?>
+        <div class="alert alert-error" role="alert">
+            <ul>
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    <?php endif; ?>
+
+    <form class="form-card" method="POST" action="">
+        <div class="form-grid">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" value="<?= htmlspecialchars($_POST['title'] ?? '') ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" name="author" value="<?= htmlspecialchars($_POST['author'] ?? '') ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="isbn">ISBN</label>
+                <input type="text" id="isbn" name="isbn" value="<?= htmlspecialchars($_POST['isbn'] ?? '') ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="category_id">Category</label>
+                <select id="category_id" name="category_id" required>
+                    <option value="">Select a category</option>
+                    <?php foreach ($categories as $cat): ?>
+                        <option value="<?= $cat['id'] ?>" <?= (($_POST['category_id'] ?? '') == $cat['id']) ? 'selected' : '' ?>>
+                            <?= htmlspecialchars($cat['name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="year_published">Year published</label>
+                <input type="number" id="year_published" name="year_published" min="1000" max="<?= (int)date('Y') ?>" value="<?= htmlspecialchars($_POST['year_published'] ?? '') ?>" required>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Quantity</label>
+                <input type="number" id="quantity" name="quantity" min="0" value="<?= htmlspecialchars($_POST['quantity'] ?? '1') ?>" required>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn">Save book</button>
+            <a href="/books/list.php" class="back-link">Cancel</a>
+        </div>
+    </form>
+</main>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
