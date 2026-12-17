@@ -13,16 +13,18 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
   <h1>Categories</h1>
+
   <?php if (isset($_GET['added'])): ?>
     <p>Category added successfully.</p>
   <?php endif; ?>
+
   <p><a href="add.php">Add category</a> | <a href="../index.php">Home</a></p>
 
   <?php if (count($categories) === 0): ?>
     <p>No categories yet.</p>
   <?php else: ?>
     <p>Total categories: <?= count($categories) ?></p>
-    <table border="1" cellpadding="6">
+    <table class="table">
       <tr><th>ID</th><th>Name</th></tr>
       <?php foreach ($categories as $c): ?>
         <tr>

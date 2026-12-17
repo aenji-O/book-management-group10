@@ -38,9 +38,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <?php endif; ?>
 
   <form method="post">
-    <label for="name">Category name</label>
-    <input type="text" id="name" name="name" maxlength="100" required>
-    <button type="submit">Add Category</button>
+    <div class="form-group">
+      <label for="name">Category name</label>
+      <input type="text" id="name" name="name" maxlength="100" required>
+    </div>
+    <button type="submit" class="btn">Add Category</button>
   </form>
 
   <p><a href="list.php">Back to categories</a></p>
