@@ -29,25 +29,20 @@ if (!$book) {
     exit;
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete Book - Book Management System</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-    <header>
-        <h1>Book Management System</h1>
-        <nav>
-            <a href="../index.php">Home</a>
-            <a href="list.php">Books</a>
-        </nav>
-    </header>
+<?php
+$activePage = 'books';
+$pageTitle = 'Delete book';
+require __DIR__ . '/../includes/header.php';
+?>
+    <main class="page-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow eyebrow-dark">YOUR COLLECTION</p>
+                <h1>Confirm delete</h1>
+            </div>
+        </div>
 
-    <main>
-        <h2>Confirm Delete Book</h2>
+        <section class="panel">
         <p>Are you sure you want to delete <strong><?= htmlspecialchars($book['title']) ?></strong> by <?= htmlspecialchars($book['author']) ?>?</p>
 
         <form action="delete.php" method="POST">
@@ -55,6 +50,6 @@ if (!$book) {
             <button type="submit" class="btn btn-danger">Yes, Delete</button>
             <a href="list.php" class="btn">Cancel</a>
         </form>
+        </section>
     </main>
-</body>
-</html>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

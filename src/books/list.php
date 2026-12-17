@@ -45,40 +45,34 @@ $stmt->execute($params);
 $books = $stmt->fetchAll();
 
 $isFiltering = ($search !== '' || $category !== '');
+$activePage = 'books';
+$pageTitle = 'Books';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Book List - Book Management System</title>
-    <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-    <header>
-        <h1>Book Management System</h1>
-        <nav>
-            <a href="../index.php">Home</a>
-            <a href="list.php">Books</a>
-            <a href="add.php">Add Book</a>
-            <a href="../categories/index.php">Categories</a>
-        </nav>
-    </header>
-
-    <main>
-        <h2>All Books</h2>
+<?php require __DIR__ . '/../includes/header.php'; ?>
+    <main class="page-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow eyebrow-dark">YOUR COLLECTION</p>
+                <h1>Books</h1>
+                <p>Search your library and keep every title up to date.</p>
+            </div>
+            <a href="add.php" class="btn">+ Add a book</a>
+        </div>
 
         <?php if (isset($_GET['msg']) && $_GET['msg'] === 'deleted'): ?>
-            <p class="success">Book deleted successfully.</p>
+            <div class="alert alert-success" role="status">Book deleted successfully.</div>
+        <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'added'): ?>
+            <div class="alert alert-success" role="status">Book added successfully.</div>
+        <?php elseif (isset($_GET['msg']) && $_GET['msg'] === 'updated'): ?>
+            <div class="alert alert-success" role="status">Book updated successfully.</div>
         <?php endif; ?>
 
-        <p><a href="add.php" class="btn">+ Add New Book</a></p>
-
-        <form method="GET" class="search-form">
+        <section class="panel" aria-label="Book collection">
+        <form method="GET" class="search-form" role="search">
             <input type="text" name="search" placeholder="Search title or author"
-                   value="<?= htmlspecialchars($search) ?>">
+                   aria-label="Search title or author" value="<?= htmlspecialchars($search) ?>">
 
-            <select name="category">
+            <select name="category" aria-label="Filter by category">
                 <option value="">All categories</option>
                 <?php foreach ($categories as $cat): ?>
                     <option value="<?= (int)$cat['id'] ?>"
@@ -94,6 +88,7 @@ $isFiltering = ($search !== '' || $category !== '');
             <?php endif; ?>
         </form>
 
+        <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
@@ -109,10 +104,10 @@ $isFiltering = ($search !== '' || $category !== '');
             <tbody>
                 <?php if (empty($books)): ?>
                     <tr>
-                        <td colspan="7">
+                        <td class="table-empty" colspan="7">
                             <?= $isFiltering
                                 ? 'No books match your search.'
-                                : 'No books found in the database.' ?>
+                                : 'Your collection is empty. Add a book to get started.' ?>
                         </td>
                     </tr>
                 <?php else: ?>
@@ -124,9 +119,9 @@ $isFiltering = ($search !== '' || $category !== '');
                             <td><?= htmlspecialchars($book['category_name'] ?? 'Uncategorized') ?></td>
                             <td><?= htmlspecialchars($book['year_published']) ?></td>
                             <td><?= (int)$book['quantity'] ?></td>
-                            <td>
+                            <td class="table-actions">
                                 <a href="edit.php?id=<?= (int)$book['id'] ?>" class="btn">Edit</a>
-                                <form action="delete.php" method="POST" style="display:inline;"
+                                <form action="delete.php" method="POST"
                                       onsubmit="return confirm('Are you sure you want to delete &quot;<?= htmlspecialchars(addslashes($book['title'])) ?>&quot;?');">
                                     <input type="hidden" name="id" value="<?= (int)$book['id'] ?>">
                                     <button type="submit" class="btn btn-danger">Delete</button>
@@ -137,6 +132,7 @@ $isFiltering = ($search !== '' || $category !== '');
                 <?php endif; ?>
             </tbody>
         </table>
+        </div>
+        </section>
     </main>
-</body>
-</html>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
