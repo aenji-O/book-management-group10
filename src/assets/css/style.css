@@ -46,3 +46,22 @@ nav {
     gap: 1rem;
     flex-wrap: wrap;
 }
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+.table th, .table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.table th {
+    background: #1f3a5f;
+    color: #fff;
+}
+
+.table tr:hover { background: #eef3f8; }
