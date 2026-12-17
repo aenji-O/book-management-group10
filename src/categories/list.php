@@ -13,6 +13,9 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
 </head>
 <body>
   <h1>Categories</h1>
+  <?php if (isset($_GET['added'])): ?>
+    <p>Category added successfully.</p>
+  <?php endif; ?>
   <p><a href="add.php">Add category</a> | <a href="../index.php">Home</a></p>
 
   <?php if (count($categories) === 0): ?>

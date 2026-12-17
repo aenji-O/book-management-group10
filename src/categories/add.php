@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = $pdo->prepare('INSERT INTO categories (name) VALUES (?)');
             $stmt->execute([$name]);
-            header('Location: list.php');
+            header('Location: list.php?added=1');
             exit;
         }
     }
