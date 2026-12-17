@@ -97,3 +97,9 @@ nav {
 .btn:hover { background: #2d5086; }
 .btn-danger { background: #b3261e; }
 .btn-danger:hover { background: #8c1d18; }
+
+input:invalid:not(:placeholder-shown) { border-color: #b3261e; }
+input:valid:not(:placeholder-shown) { border-color: #2e7d32; }
+
+.error { color: #b3261e; font-size: 0.9rem; }
+.success { color: #2e7d32; }
