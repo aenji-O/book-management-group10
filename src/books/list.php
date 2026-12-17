@@ -1,7 +1,17 @@
 <?php
 require_once __DIR__ . '/../config/db.php';
 
-$stmt = $pdo->prepare("
+// Search and filter inputs
+$search   = trim($_GET['search'] ?? '');
+$category = $_GET['category'] ?? '';
+
+// Categories for the dropdown
+$catStmt = $pdo->prepare("SELECT id, name FROM categories ORDER BY name");
+$catStmt->execute();
+$categories = $catStmt->fetchAll();
+
+// Build the book query (prepared statement, values never go into the SQL string)
+$sql = "
     SELECT 
         books.id,
         books.title,
@@ -13,10 +23,28 @@ $stmt = $pdo->prepare("
         books.created_at
     FROM books
     LEFT JOIN categories ON books.category_id = categories.id
-    ORDER BY books.created_at DESC
-");
-$stmt->execute();
+    WHERE 1=1
+";
+$params = [];
+
+if ($search !== '') {
+    $sql .= " AND (books.title LIKE :search_title OR books.author LIKE :search_author)";
+    $params[':search_title']  = '%' . $search . '%';
+    $params[':search_author'] = '%' . $search . '%';
+}
+
+if ($category !== '') {
+    $sql .= " AND books.category_id = :category_id";
+    $params[':category_id'] = (int)$category;
+}
+
+$sql .= " ORDER BY books.created_at DESC";
+
+$stmt = $pdo->prepare($sql);
+$stmt->execute($params);
 $books = $stmt->fetchAll();
+
+$isFiltering = ($search !== '' || $category !== '');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -46,6 +74,26 @@ $books = $stmt->fetchAll();
 
         <p><a href="add.php" class="btn">+ Add New Book</a></p>
 
+        <form method="GET" class="search-form">
+            <input type="text" name="search" placeholder="Search title or author"
+                   value="<?= htmlspecialchars($search) ?>">
+
+            <select name="category">
+                <option value="">All categories</option>
+                <?php foreach ($categories as $cat): ?>
+                    <option value="<?= (int)$cat['id'] ?>"
+                        <?= ((string)$category === (string)$cat['id']) ? 'selected' : '' ?>>
+                        <?= htmlspecialchars($cat['name']) ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+
+            <button type="submit" class="btn">Search</button>
+            <?php if ($isFiltering): ?>
+                <a href="list.php" class="btn btn-clear">Clear</a>
+            <?php endif; ?>
+        </form>
+
         <table class="table">
             <thead>
                 <tr>
@@ -61,7 +109,11 @@ $books = $stmt->fetchAll();
             <tbody>
                 <?php if (empty($books)): ?>
                     <tr>
-                        <td colspan="7">No books found in the database.</td>
+                        <td colspan="7">
+                            <?= $isFiltering
+                                ? 'No books match your search.'
+                                : 'No books found in the database.' ?>
+                        </td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($books as $book): ?>
