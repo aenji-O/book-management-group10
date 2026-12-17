@@ -103,3 +103,22 @@ input:valid:not(:placeholder-shown) { border-color: #2e7d32; }
 
 .error { color: #b3261e; font-size: 0.9rem; }
 .success { color: #2e7d32; }
+
+.search-form {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.search-form input[type="text"],
+.search-form select {
+    padding: 0.5rem;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.search-form input[type="text"] { flex: 1; min-width: 200px; }
+
+.btn-clear { background: #6b7280; }
+.btn-clear:hover { background: #4b5563; }
