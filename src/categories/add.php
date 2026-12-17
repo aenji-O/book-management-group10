@@ -23,28 +23,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Add Category</title>
-  <link rel="stylesheet" href="../assets/css/style.css">
-</head>
-<body>
-  <h1>Add Category</h1>
-
-  <?php if ($message): ?>
-    <p class="error"><?= htmlspecialchars($message) ?></p>
-  <?php endif; ?>
-
-  <form method="post">
-    <div class="form-group">
-      <label for="name">Category name</label>
-      <input type="text" id="name" name="name" maxlength="100" required>
+<?php
+$activePage = 'categories';
+$pageTitle = 'Add a category';
+require __DIR__ . '/../includes/header.php';
+?>
+<main class="page-shell">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow eyebrow-dark">ORGANIZE YOUR LIBRARY</p>
+            <h1>Add a category</h1>
+            <p>Create a category to group related books together.</p>
+        </div>
+        <a class="back-link" href="list.php">&larr; Back to categories</a>
     </div>
-    <button type="submit" class="btn">Add Category</button>
-  </form>
 
-  <p><a href="list.php">Back to categories</a></p>
-</body>
-</html>
+    <?php if ($message): ?>
+        <div class="alert alert-error" role="alert"><?= htmlspecialchars($message) ?></div>
+    <?php endif; ?>
+
+    <form class="form-card" method="post">
+        <div class="form-group">
+            <label for="name">Category name</label>
+            <input type="text" id="name" name="name" maxlength="100" required value="<?= htmlspecialchars($_POST['name'] ?? '') ?>">
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn">Add category</button>
+            <a class="back-link" href="list.php">Cancel</a>
+        </div>
+    </form>
+</main>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
