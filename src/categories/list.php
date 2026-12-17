@@ -21,6 +21,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_ASSOC);
   <?php if (count($categories) === 0): ?>
     <p>No categories yet.</p>
   <?php else: ?>
+    <p>Total categories: <?= count($categories) ?></p>
     <table border="1" cellpadding="6">
       <tr><th>ID</th><th>Name</th></tr>
       <?php foreach ($categories as $c): ?>
